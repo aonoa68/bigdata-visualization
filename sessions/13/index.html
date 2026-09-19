@@ -1,0 +1,2238 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="北星学園大学 小野原彩香">
+      
+      
+        <meta name="author" content="小野原彩香">
+      
+      
+        <link rel="canonical" href="https://aonoa68.github.io/bigdata-visualization/sessions/13/">
+      
+      
+        <link rel="prev" href="../12/">
+      
+      
+        <link rel="next" href="../14/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>第13回 品質レビュー - ビッグデータ応用Ⅰ〔データの可視化〕</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#13" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="ビッグデータ応用Ⅰ〔データの可視化〕" class="md-header__button md-logo" aria-label="ビッグデータ応用Ⅰ〔データの可視化〕" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ビッグデータ応用Ⅰ〔データの可視化〕
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第13回 品質レビュー
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ダークモードに切り替え"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモードに切り替え" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ライトモードに切り替え"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモードに切り替え" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/aonoa68/bigdata-visualization" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    aonoa68/bigdata-visualization
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="タブ" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  ホーム
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../setup/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  セットアップ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../schedule/" class="md-tabs__link">
+          
+  
+  
+  授業計画
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../assignments/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  課題
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Q&A
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ビッグデータ応用Ⅰ〔データの可視化〕" class="md-nav__button md-logo" aria-label="ビッグデータ応用Ⅰ〔データの可視化〕" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ビッグデータ応用Ⅰ〔データの可視化〕
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/aonoa68/bigdata-visualization" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    aonoa68/bigdata-visualization
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ホーム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    セットアップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    授業計画
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    授業計画
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../schedule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1回  可視化の基本原則
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2回  グラフ種類の選択
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3回  DuckDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第4回  Polars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第5回  PCA 次元削減
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第6回  PCA バイプロット
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第7回  k-means
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第8回  クラスタリング安定性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第9回  PLS 回帰
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10回 PLS-DA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11回 インタラクティブ時系列
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12回 ダッシュボード設計
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13回 品質レビュー
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13回 品質レビュー
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        資料のダウンロード
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ヒントの使い方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題への取り組み方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        詰まったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        講義ノート
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="講義ノート">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 本日の到達目標
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 可視化品質チェックリスト（20項目）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 可視化品質チェックリスト（20項目）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. 情報設計（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. 認知負荷（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. アクセシビリティ（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. 可読性・デザイン（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 色覚多様性対応の実践
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 色覚多様性対応の実践">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 日本における色覚多様性の割合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 推奨カラーパレット
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 シミュレーションによる確認方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 色以外の符号化（二重符号化）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-lms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. LMS非同期ピアレビューの手順
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. LMS非同期ピアレビューの手順">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 全体スケジュール
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-lms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 提出物（授業内、LMSへ）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-lms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 ピアレビューの書き方（LMSコメント欄）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 ピアレビュー ルーブリック（各5点満点）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-webwcag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Webアクセシビリティ（WCAG）とデータ可視化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Webアクセシビリティ（WCAG）とデータ可視化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-wcag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 WCAG とは
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-matplotlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 matplotlib での対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 静的グラフを Web に掲載するとき
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. まとめ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考文献
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14回 ストーリーテリング
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assignments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    課題
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        資料のダウンロード
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ヒントの使い方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題への取り組み方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        詰まったとき
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        講義ノート
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="講義ノート">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 本日の到達目標
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 可視化品質チェックリスト（20項目）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 可視化品質チェックリスト（20項目）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. 情報設計（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. 認知負荷（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. アクセシビリティ（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. 可読性・デザイン（5項目）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 色覚多様性対応の実践
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 色覚多様性対応の実践">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 日本における色覚多様性の割合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 推奨カラーパレット
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 シミュレーションによる確認方法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 色以外の符号化（二重符号化）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-lms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. LMS非同期ピアレビューの手順
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. LMS非同期ピアレビューの手順">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 全体スケジュール
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-lms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 提出物（授業内、LMSへ）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-lms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 ピアレビューの書き方（LMSコメント欄）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 ピアレビュー ルーブリック（各5点満点）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-webwcag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Webアクセシビリティ（WCAG）とデータ可視化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Webアクセシビリティ（WCAG）とデータ可視化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-wcag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 WCAG とは
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-matplotlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 matplotlib での対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 静的グラフを Web に掲載するとき
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. まとめ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考文献
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="13">第13回: 可視化の品質レビュー</h1>
+<h2 id="_1">資料のダウンロード</h2>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/aonoa68/bigdata-visualization/raw/main/講義資料/第13回_可視化の品質レビュー/exercise.py">exercise.py</a></td>
+<td>ハンズオン演習スクリプト</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">ヒントの使い方</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>exercise.py<span class="w"> </span>--hint<span class="w"> </span><span class="m">1</span><span class="w">            </span><span class="c1"># 方向性ヒント</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>exercise.py<span class="w"> </span>--hint<span class="w"> </span><span class="m">1</span><span class="w"> </span>--level<span class="w"> </span><span class="m">2</span><span class="w">  </span><span class="c1"># より具体的なヒント</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>exercise.py<span class="w"> </span>--hint<span class="w"> </span><span class="m">1</span><span class="w"> </span>--level<span class="w"> </span><span class="m">3</span><span class="w">  </span><span class="c1"># コード例</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>python<span class="w"> </span>exercise.py<span class="w"> </span>--check<span class="w">             </span><span class="c1"># 提出前の自己チェック</span>
+</code></pre></div>
+<h2 id="_3">演習問題への取り組み方</h2>
+<ol>
+<li>下の講義ノートを読む（事前学習・2時間目安）</li>
+<li><code>exercise.py</code> を実行してグラフを確認する</li>
+<li>演習問題（5問）に取り組む</li>
+<li><code>python exercise.py --check</code> で確認する</li>
+<li><code>exercise.py</code> を提出する（締切は授業後1週間）</li>
+</ol>
+<h2 id="_4">詰まったとき</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># ヒントを見る</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>exercise.py<span class="w"> </span>--hint<span class="w"> </span>N<span class="w"> </span>--level<span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># AIに質問する</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>python<span class="w"> </span>../../ask.py<span class="w"> </span><span class="s2">&quot;質問内容&quot;</span>
+</code></pre></div>
+<p>解決しない場合は <a href="../../faq/">Q&amp;A</a> ページの投稿フォームを使ってください。</p>
+<hr />
+<h2 id="_5">講義ノート</h2>
+<h3 id="1">1. 本日の到達目標</h3>
+<ul>
+<li>作成した可視化の品質（可読性・認知負荷・アクセシビリティ）を自己評価できる</li>
+<li>ピアレビューを通じて、他者の視点からグラフの問題点を指摘できる</li>
+<li>色覚多様性に対応したカラーパレットを選択・実装できる</li>
+</ul>
+<hr />
+<h3 id="2-20">2. 可視化品質チェックリスト（20項目）</h3>
+<p>グラフを提出・公開する前に、以下の20項目を確認してください。</p>
+<h4 id="a-5">A. 情報設計（5項目）</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>チェック項目</th>
+<th>確認のポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>グラフタイトルはあるか</td>
+<td>「何を」「いつ」「どこで」が一文でわかるか</td>
+</tr>
+<tr>
+<td>2</td>
+<td>軸ラベルと単位はあるか</td>
+<td>「幸福感スコア（0〜10）」のように単位を明記しているか</td>
+</tr>
+<tr>
+<td>3</td>
+<td>凡例は必要最小限か</td>
+<td>系列が1種類なら凡例は不要</td>
+</tr>
+<tr>
+<td>4</td>
+<td>グラフの種類はデータ型に合っているか</td>
+<td>カテゴリ比較→棒、分布→箱ひげ、推移→折れ線</td>
+</tr>
+<tr>
+<td>5</td>
+<td>データの範囲・スケールは適切か</td>
+<td>y軸を0から始めているか（棒グラフの場合）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="b-5">B. 認知負荷（5項目）</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>チェック項目</th>
+<th>確認のポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>不要な3D・影・グラデーションがないか</td>
+<td>情報を加えない装飾は削除する</td>
+</tr>
+<tr>
+<td>7</td>
+<td>グリッド線は最小限か</td>
+<td>横軸のみ、薄い色で引く</td>
+</tr>
+<tr>
+<td>8</td>
+<td>色数は4色以内か</td>
+<td>5色以上は記憶の負担になる</td>
+</tr>
+<tr>
+<td>9</td>
+<td>データラベルは必要な箇所だけか</td>
+<td>最大値・最小値・注目点のみ</td>
+</tr>
+<tr>
+<td>10</td>
+<td>データ-インク比は高いか</td>
+<td>装飾を除いたときデータが読めるか</td>
+</tr>
+</tbody>
+</table>
+<h4 id="c-5">C. アクセシビリティ（5項目）</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>チェック項目</th>
+<th>確認のポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>colorblind 対応パレットを使っているか</td>
+<td><code>seaborn.color_palette("colorblind")</code> 等</td>
+</tr>
+<tr>
+<td>12</td>
+<td>色以外の符号化を補っているか</td>
+<td>形状・線種・パターンで二重符号化</td>
+</tr>
+<tr>
+<td>13</td>
+<td>文字と背景のコントラスト比は十分か</td>
+<td>WCAG AA 基準: 4.5:1 以上</td>
+</tr>
+<tr>
+<td>14</td>
+<td>フォントサイズは十分大きいか</td>
+<td>タイトル14pt以上、軸ラベル11pt以上</td>
+</tr>
+<tr>
+<td>15</td>
+<td>色覚シミュレーションで確認したか</td>
+<td>Coblis 等のツールで検証</td>
+</tr>
+</tbody>
+</table>
+<h4 id="d-5">D. 可読性・デザイン（5項目）</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>チェック項目</th>
+<th>確認のポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>重要な洞察が注釈で示されているか</td>
+<td><code>ax.annotate()</code> で最大値・転換点を明示</td>
+</tr>
+<tr>
+<td>17</td>
+<td>フォントサイズの階層は明確か</td>
+<td>タイトル &gt; 軸ラベル &gt; 目盛り の順</td>
+</tr>
+<tr>
+<td>18</td>
+<td>余白（padding）は適切か</td>
+<td><code>tight_layout()</code> または <code>constrained_layout</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>カラーマップの選択は適切か</td>
+<td>連続量→viridis/plasma、発散→RdBu</td>
+</tr>
+<tr>
+<td>20</td>
+<td>グラフは単体で自己完結するか</td>
+<td>図キャプションなしで内容がわかるか</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="3">3. 色覚多様性対応の実践</h3>
+<h4 id="31">3.1 日本における色覚多様性の割合</h4>
+<p>色覚多様性（色盲・色弱）は、視覚の多様性の一形態です。日本人男性の約5%、女性の約0.2%が色覚多様性を持つと推定されています（日本眼科学会）。具体的には以下の内訳です。</p>
+<table>
+<thead>
+<tr>
+<th>型</th>
+<th>特徴</th>
+<th>男性の割合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P型（第1型・赤緑色覚）</td>
+<td>赤系の識別が困難</td>
+<td>約1.5%</td>
+</tr>
+<tr>
+<td>D型（第2型・緑赤色覚）</td>
+<td>緑系の識別が困難</td>
+<td>約3.5%</td>
+</tr>
+<tr>
+<td>T型（第3型・青黄色覚）</td>
+<td>青系の識別が困難</td>
+<td>約0.1%未満</td>
+</tr>
+</tbody>
+</table>
+<p><strong>実践的な意味</strong>: 30人の教室で男性15人いれば、そのうち約1人が色覚多様性を持つ可能性があります。学術発表・業務報告では必ず対応するようにしましょう。</p>
+<h4 id="32">3.2 推奨カラーパレット</h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.cm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cm</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># 方法1: seaborn の colorblind パレット（カテゴリ変数向け）</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">palette</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">color_palette</span><span class="p">(</span><span class="s2">&quot;colorblind&quot;</span><span class="p">,</span> <span class="n">n_colors</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># 方法2: matplotlib の viridis（連続量のヒートマップ向け）</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">cmap</span> <span class="o">=</span> <span class="n">cm</span><span class="o">.</span><span class="n">viridis</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># 方法3: matplotlib の RdBu（発散型：正負・高低の対比向け）</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">cmap_div</span> <span class="o">=</span> <span class="n">cm</span><span class="o">.</span><span class="n">RdBu</span>
+</code></pre></div>
+<h4 id="33">3.3 シミュレーションによる確認方法</h4>
+<p>グラフを作成したら、以下のツールでシミュレーションして確認してください。</p>
+<ul>
+<li><strong>Coblis</strong> (https://www.color-blindness.com/coblis-color-blindness-simulator/)<br />
+  画像をアップロードするだけで各型の見え方をシミュレート</li>
+<li><strong>Color Oracle</strong> (デスクトップアプリ)<br />
+  画面全体をリアルタイムでフィルタリング</li>
+<li><strong>Chrome拡張 "Colorblindly"</strong><br />
+  Webページを直接フィルタリング</li>
+</ul>
+<h4 id="34">3.4 色以外の符号化（二重符号化）</h4>
+<p>色だけに頼らず、形状・線種・パターンを組み合わせることが重要です。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">markers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="s2">&quot;^&quot;</span><span class="p">,</span> <span class="s2">&quot;D&quot;</span><span class="p">,</span> <span class="s2">&quot;P&quot;</span><span class="p">]</span>   <span class="c1"># 円・四角・三角・菱形・プラス</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">linestyles</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;-&quot;</span><span class="p">,</span> <span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="s2">&quot;-.&quot;</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))]</span>  <span class="c1"># 実線・破線・点線など</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">pt</span><span class="p">,</span> <span class="n">marker</span><span class="p">,</span> <span class="n">ls</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">place_types</span><span class="p">,</span> <span class="n">markers</span><span class="p">,</span> <span class="n">linestyles</span><span class="p">)):</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="n">marker</span><span class="p">)</span>   <span class="c1"># 形状で区別</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="n">ls</span><span class="p">)</span>       <span class="c1"># 線種で区別</span>
+</code></pre></div>
+<hr />
+<h3 id="4-lms">4. LMS非同期ピアレビューの手順</h3>
+<p>この授業のピアレビューは<strong>すべてLMS上で、自分のペースで</strong>行います。<br />
+対面で同時に話し合う必要はありません。</p>
+<h4 id="41">4.1 全体スケジュール</h4>
+<table>
+<thead>
+<tr>
+<th>タイミング</th>
+<th>誰が</th>
+<th>何をするか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第13回授業中</td>
+<td>自分</td>
+<td>exercise.py を実行し、自己評価シートを書いてLMSに提出</td>
+</tr>
+<tr>
+<td>授業終了〜7日以内</td>
+<td>自分</td>
+<td>LMSで割り当てられた担当者2名のグラフをレビューしてLMSに投稿</td>
+</tr>
+<tr>
+<td>レビュー受け取り後</td>
+<td>自分</td>
+<td>コメントを読み、任意で1点改善して最終提出</td>
+</tr>
+</tbody>
+</table>
+<h4 id="42-lms">4.2 提出物（授業内、LMSへ）</h4>
+<ol>
+<li><strong>グラフ画像</strong> — exercise.py を実行して生成したPNGファイル（複数可）</li>
+<li><strong>自己評価シート</strong> — 下記チェックリスト20項目に自分で○×をつけたもの<br />
+   （<code>peer_review_form.md</code> をLMSからダウンロードして記入）</li>
+</ol>
+<h4 id="43-lms">4.3 ピアレビューの書き方（LMSコメント欄）</h4>
+<p><code>peer_review_form.md</code> をダウンロードし、<strong>テキストとして</strong>記入してLMSに貼り付けます。<br />
+口頭で説明する必要はありません。読んで伝わる文章で書けばOKです。</p>
+<hr />
+<p><strong>良いコメントの例</strong></p>
+<table>
+<thead>
+<tr>
+<th>NG（漠然としている）</th>
+<th>OK（具体的・改善提案あり）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「色が悪い」</td>
+<td>「赤と緑の組み合わせは色覚多様性に配慮できていません。<code>seaborn.color_palette("colorblind")</code> に変更すると P型・D型の方にも識別しやすくなります」</td>
+</tr>
+<tr>
+<td>「見づらい」</td>
+<td>「軸ラベルにフォントサイズの指定がなく、デフォルトの小さい文字のままです。<code>ax.set_xlabel("...", fontsize=13)</code> のように明示すると改善されます」</td>
+</tr>
+<tr>
+<td>「注釈が少ない」</td>
+<td>「最大値のみ注釈されていますが、最小値（最も問題がある地点）にも <code>ax.annotate()</code> で説明を加えると洞察が伝わりやすくなります」</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4 id="44-5">4.4 ピアレビュー ルーブリック（各5点満点）</h4>
+<table>
+<thead>
+<tr>
+<th>評価軸</th>
+<th>5（優）</th>
+<th>3（良）</th>
+<th>1（要改善）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>可読性</strong></td>
+<td>タイトル・軸ラベル・単位がすべて揃い、フォントが読みやすい</td>
+<td>いくつか欠けているが概ね読める</td>
+<td>タイトルや軸ラベルがない</td>
+</tr>
+<tr>
+<td><strong>データ-インク比</strong></td>
+<td>不要な装飾が一切なく、データが前面に出ている</td>
+<td>軽微な装飾あり</td>
+<td>3D・グラデーション・過剰な色数がある</td>
+</tr>
+<tr>
+<td><strong>色のアクセシビリティ</strong></td>
+<td>colorblind パレット＋形状の二重符号化がされている</td>
+<td>colorblind パレットのみ使用</td>
+<td>赤緑など識別困難な配色</td>
+</tr>
+<tr>
+<td><strong>注釈・強調</strong></td>
+<td>重要な洞察が注釈・矢印・ハイライトで明示されている</td>
+<td>一部の重要点に注釈あり</td>
+<td>注釈が全くない</td>
+</tr>
+<tr>
+<td><strong>総合デザイン</strong></td>
+<td>グラフ単体で完結し、メッセージが瞬時に伝わる</td>
+<td>メッセージはわかるが若干説明が必要</td>
+<td>何を伝えたいか不明瞭</td>
+</tr>
+</tbody>
+</table>
+<p><strong>合計</strong>: _____ / 25点</p>
+<hr />
+<h3 id="5-webwcag">5. Webアクセシビリティ（WCAG）とデータ可視化</h3>
+<h4 id="51-wcag">5.1 WCAG とは</h4>
+<p><strong>Web Content Accessibility Guidelines（WCAG）</strong> は W3C が定めるアクセシビリティ基準です。2024年現在、WCAG 2.2 が最新です。データ可視化に特に関連する基準を以下に示します。</p>
+<table>
+<thead>
+<tr>
+<th>基準</th>
+<th>レベル</th>
+<th>データ可視化への適用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.4.1 色の使用</td>
+<td>A</td>
+<td>色だけで情報を伝えてはならない → 形状・ラベルを補う</td>
+</tr>
+<tr>
+<td>1.4.3 コントラスト（最低限）</td>
+<td>AA</td>
+<td>テキストと背景のコントラスト比 4.5:1 以上</td>
+</tr>
+<tr>
+<td>1.4.6 コントラスト（高度）</td>
+<td>AAA</td>
+<td>コントラスト比 7:1 以上</td>
+</tr>
+<tr>
+<td>1.1.1 テキストでない代替</td>
+<td>A</td>
+<td>グラフには代替テキスト（alt属性）が必要</td>
+</tr>
+</tbody>
+</table>
+<h4 id="52-matplotlib">5.2 matplotlib での対応</h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># コントラスト比を意識した配色例（白背景に対して）</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">DARK_BLUE</span>   <span class="o">=</span> <span class="s2">&quot;#1565c0&quot;</span>   <span class="c1"># 白背景でのコントラスト比 ≈ 7.5:1（AAA適合）</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">DARK_RED</span>    <span class="o">=</span> <span class="s2">&quot;#c62828&quot;</span>   <span class="c1"># 白背景でのコントラスト比 ≈ 6.8:1（AA適合）</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">DARK_GREEN</span>  <span class="o">=</span> <span class="s2">&quot;#2e7d32&quot;</span>   <span class="c1"># 白背景でのコントラスト比 ≈ 6.5:1（AA適合）</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">LIGHT_GRAY</span>  <span class="o">=</span> <span class="s2">&quot;#bdbdbd&quot;</span>   <span class="c1"># 白背景でのコントラスト比 ≈ 1.9:1（不適合 → 使用禁止）</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># フォントサイズの推奨値</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="s2">&quot;axes.titlesize&quot;</span><span class="p">:</span>  <span class="mi">16</span><span class="p">,</span>    <span class="c1"># グラフタイトル</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="s2">&quot;axes.labelsize&quot;</span><span class="p">:</span>  <span class="mi">13</span><span class="p">,</span>    <span class="c1"># 軸ラベル</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="s2">&quot;xtick.labelsize&quot;</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>    <span class="c1"># x軸目盛り</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="s2">&quot;ytick.labelsize&quot;</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>    <span class="c1"># y軸目盛り</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="s2">&quot;legend.fontsize&quot;</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span>    <span class="c1"># 凡例</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">})</span>
+</code></pre></div>
+<h4 id="53-web">5.3 静的グラフを Web に掲載するとき</h4>
+<p>スクリーンリーダー対応のために、グラフには必ず代替テキストを付与します。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cm">&lt;!-- HTML での alt 属性の例 --&gt;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;fig_happiness_by_place.png&quot;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>     <span class="na">alt</span><span class="o">=</span><span class="s">&quot;場所種別ごとの平均幸福感スコア棒グラフ。</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="s">          公園が最高（7.2点）、オフィス街が最低（5.5点）。&quot;</span><span class="p">&gt;</span>
+</code></pre></div>
+<hr />
+<h3 id="6">6. まとめ</h3>
+<table>
+<thead>
+<tr>
+<th>キーワード</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>チャートジャンク</td>
+<td>データを伝えない視覚的ノイズ（3D・グラデーション・過剰グリッド）</td>
+</tr>
+<tr>
+<td>データ-インク比</td>
+<td>（データ表現のインク）÷（全インク）。1.0 に近いほど優れた設計</td>
+</tr>
+<tr>
+<td>二重符号化</td>
+<td>色＋形状など、複数の視覚変数で同じ情報を符号化すること</td>
+</tr>
+<tr>
+<td>WCAG</td>
+<td>Webアクセシビリティの国際基準。コントラスト比・色の使用などを規定</td>
+</tr>
+<tr>
+<td>ピアレビュー</td>
+<td>他者の視点でグラフを評価し、改善案を伝え合うプロセス</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="_6">参考文献</h3>
+<ul>
+<li>Tufte, E. R. (1983). <em>The Visual Display of Quantitative Information</em>. Graphics Press.</li>
+<li>Cairo, A. (2016). <em>The Truthful Art</em>. New Riders.</li>
+<li>W3C. (2023). Web Content Accessibility Guidelines (WCAG) 2.2.</li>
+<li>日本眼科学会. 色覚異常について. https://www.nichigan.or.jp/</li>
+<li>Okabe, M. &amp; Ito, K. (2002). <em>Color Universal Design (CUD)</em>. https://jfly.uni-koeln.de/color/</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
