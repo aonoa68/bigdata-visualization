@@ -1,0 +1,6 @@
+course_site/site/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.docx
