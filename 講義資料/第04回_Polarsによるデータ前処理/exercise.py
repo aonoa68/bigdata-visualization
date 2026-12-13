@@ -373,9 +373,10 @@ df_filled = (
         # 方法1: 定数で埋める
         pl.col("happiness_score").fill_null(5.0).alias("fill_constant"),
         # 方法2: 前の値で埋める（時系列データに有効）
+        # 地点ごとに前の値で埋める（行は地点・週の順に並んでいる前提）
         pl.col("happiness_score")
-            .sort_by("week")
             .forward_fill()
+            .over("location_id")
             .alias("fill_forward"),
         # 方法3: 場所種別ごとの平均で埋める
         pl.col("happiness_score")
@@ -392,7 +393,7 @@ print(df_filled.select(
 
 # Pandas で同じ処理を書くと（参考）
 # df_pd["fill_constant"] = df_pd["happiness_score"].fillna(5.0)
-# df_pd["fill_forward"] = df_pd.sort_values("week")["happiness_score"].ffill()
+# df_pd["fill_forward"] = df_pd.groupby("location_id")["happiness_score"].ffill()
 # group_mean = df_pd.groupby("place_type")["happiness_score"].transform("mean")
 # df_pd["fill_group_mean"] = df_pd["happiness_score"].fillna(group_mean)
 # -- Polars の .over("place_type") はウィンドウ集計をインライン計算する。

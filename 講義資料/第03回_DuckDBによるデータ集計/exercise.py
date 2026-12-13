@@ -197,7 +197,7 @@ ensure_parquet(PARQUET_PATH)
 # DuckDB インメモリ接続
 con = duckdb.connect()
 
-# DuckDB から Parquet を直接参照する（ファイルをメモリに全展開しない）
+# DuckDB から Parquet を直接参照する
 PARQUET_STR = str(PARQUET_PATH)
 print(f"\nParquet を DuckDB で読み込み中: {PARQUET_STR}")
 row_count = con.execute(f"SELECT COUNT(*) FROM read_parquet('{PARQUET_STR}')").fetchone()[0]
@@ -542,7 +542,7 @@ SELECT
     d.location_id,
     d.place_type,
     COUNT(*) AS weeks_above_avg
-FROM {PARQUET()} AS d, global_avg g  -- TODO: カンマを使ったクロス結合（または CROSS JOIN g）
+FROM {PARQUET()}, global_avg g  -- TODO: カンマを使ったクロス結合（または CROSS JOIN g）
 WHERE d.happiness_score ___ g.avg_happiness  -- TODO: ___ を > に変える
 GROUP BY d.location_id, d.place_type
 ORDER BY weeks_above_avg DESC
@@ -559,7 +559,7 @@ SELECT
     d.location_id,
     d.place_type,
     COUNT(*) AS weeks_above_avg
-FROM {PARQUET()} AS d, global_avg g
+FROM {PARQUET()}, global_avg g
 WHERE d.happiness_score > g.avg_happiness
 GROUP BY d.location_id, d.place_type
 ORDER BY weeks_above_avg DESC
