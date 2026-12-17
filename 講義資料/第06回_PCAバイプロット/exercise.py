@@ -63,7 +63,7 @@ PLACE_COLORS = {
 
 def load_location_features() -> tuple[pd.DataFrame, pd.Series]:
     """
-    全データを地点ごとに週平均集計し、特徴量行列と場所種別ラベルを返す。
+    週次データを地点ごとに全期間で平均し、特徴量行列と場所種別ラベルを返す。
 
     Returns
     -------
@@ -123,10 +123,10 @@ def compute_loadings_scaled(pca: PCA, scale: float = 3.0) -> np.ndarray:
         shape (n_features, n_components)。各行が1変数の PC 方向への射影。
     """
     # components_ shape: (n_components, n_features) → 転置して (n_features, n_components)
-    # 固有値の平方根で正規化し視覚的な比較をしやすくする
+    # 固有ベクトルに固有値の平方根を掛ける（標準化データでは各変数と主成分の相関に当たる）
     sqrt_ev = np.sqrt(pca.explained_variance_)
     loadings = pca.components_.T * sqrt_ev  # (n_features, n_components)
-    # スコアの標準偏差でスケールを合わせる
+    # scale は矢印だけに掛ける表示用の係数（スコア側は変えない）
     loadings_scaled = loadings * scale
     return loadings_scaled
 
@@ -406,7 +406,7 @@ HINTS = {
         "score_std = scores[:, :2].std(axis=0)\n"
         "print('PC1 標準偏差:', score_std[0])\n"
         "print('PC2 標準偏差:', score_std[1])\n"
-        "# 経験則: scale ≈ 2〜3 × score_std の平均 が見やすいことが多い\n"
+        "# 目安の一例: score_std の平均の2.5倍（決まった基準ではなく、見やすさで調整する）\n"
         "scale_auto = float(score_std.mean() * 2.5)\n"
         "plot_biplot(pca, X_scaled, place_type, scale=scale_auto)",
     ],
