@@ -6,6 +6,11 @@ site_url: https://aonoa68.github.io/bigdata-visualization/
 repo_url: https://github.com/aonoa68/bigdata-visualization
 repo_name: aonoa68/bigdata-visualization
 
+# 🔴 docs/ の下は nav に載せなくても公開される。点検記録を出さないための除外。
+#    kodo-keiryo と同じ書き方（2026-12-18 追加）。
+exclude_docs: |
+  _review/
+
 theme:
   name: material
   language: ja
