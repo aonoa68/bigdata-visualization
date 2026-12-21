@@ -212,7 +212,7 @@ def plot_pca_scatter(X: np.ndarray, labels: np.ndarray, agg: pd.DataFrame) -> No
     X_pca = pca.fit_transform(X)
 
     ev = pca.explained_variance_ratio_
-    cmap = plt.cm.get_cmap("tab10", K_BEST)
+    cmap = matplotlib.colormaps["tab10"].resampled(K_BEST)
     place_markers = {
         "公園": "o", "駅前": "s", "商業施設": "^", "住宅地": "D", "オフィス街": "P"
     }
@@ -274,7 +274,7 @@ def plot_radar_chart(km: KMeans, scaler: StandardScaler) -> None:
     angles = np.linspace(0, 2 * np.pi, n_features, endpoint=False).tolist()
     angles += angles[:1]  # 閉じる
 
-    cmap = plt.cm.get_cmap("tab10", K_BEST)
+    cmap = matplotlib.colormaps["tab10"].resampled(K_BEST)
     fig, ax = plt.subplots(figsize=(7, 7), subplot_kw=dict(polar=True))
 
     for i, center in enumerate(centers_norm):
@@ -334,12 +334,12 @@ HINTS = {
         "エルボープロットで慣性（inertia）の変化を観察し、減少が急激から緩やかに変わる「肘」の点を探してください。",
         # L2: 使うべきAPIや手順
         "KMeans(n_clusters=k, random_state=SEED, n_init=10) を実行した後、km.inertia_ に慣性値が格納されます。\n"
-        "隣接する k 間の差分 diffs[i] = inertias[i] - inertias[i+1] を計算して、減少量が最も急落する場所を見つけてください。",
+        "隣接する k 間の差分 diffs[i] = inertias[i] - inertias[i+1] を計算して、減少量が大きく下がる場所を探してください。\n肘がはっきりしない場合もあります。その場合はそのことを答えに書いてください。",
         # L3: コードの断片
         "inertias = compute_inertia(X_scaled, range(2, 11))\n"
         "diffs = [inertias[i] - inertias[i+1] for i in range(len(inertias)-1)]\n"
         "print('差分:', [f'{d:.1f}' for d in diffs])\n"
-        "# 差分が最大になるインデックスが「肘」の候補",
+        "# 差分が大きく下がり始める k が「肘」の候補（k=2→3 の差分は最大になりやすいが、肘ではない）",
     ],
     2: [
         # L1: 方向性のみ
@@ -385,7 +385,7 @@ HINTS = {
         "地図表示には緯度・経度の列が必要です。load_data() の返り値から lat/lon を取得し、クラスタラベルと結合してください。",
         # L2: 使うべきAPIや手順
         "load_data() の DataFrame に latitude・longitude 列があれば、地点ごとの平均を groupby で取得します。\n"
-        "その後 agg に merge し、folium.Map や plotly.express.scatter_mapbox に渡すことで地図上に色分け表示できます。",
+        "その後 agg に merge し、folium.Map や plotly.express.scatter_map（旧 scatter_mapbox）に渡すことで地図上に色分け表示できます。",
         # L3: コードの断片
         "df = load_data()\n"
         "latlon = df.groupby('location_id')[['latitude', 'longitude']].mean()\n"
@@ -394,11 +394,11 @@ HINTS = {
         "agg_map = agg_map.join(latlon)\n"
         "\n"
         "import plotly.express as px\n"
-        "fig = px.scatter_mapbox(\n"
+        "fig = px.scatter_map(\n"
         "    agg_map.reset_index(),\n"
         "    lat='latitude', lon='longitude',\n"
         "    color='cluster', hover_data=['place_type'],\n"
-        "    mapbox_style='open-street-map', zoom=11\n"
+        "    map_style='open-street-map', zoom=11\n"
         ")\n"
         "fig.show()",
     ],
@@ -493,7 +493,7 @@ EXERCISES = """
 
 【問5】クラスタリング結果を地図上にプロットするには何が必要ですか？
        agg DataFrame に latitude・longitude を付与し、
-       folium または plotly.express.scatter_mapbox で
+       folium または plotly.express.scatter_map で
        クラスタを色分けして地図に表示するコードを書いてください。
        （ヒント: load_data() で lat/lon を先に取得しておく）
 
