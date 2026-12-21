@@ -123,7 +123,7 @@ def plot_silhouette(X: np.ndarray, k: int, ax: plt.Axes) -> float:
     score = silhouette_score(X, labels)
     sample_scores = silhouette_samples(X, labels)
 
-    cmap = cm.get_cmap("tab10", k)
+    cmap = matplotlib.colormaps["tab10"].resampled(k)
     y_lower = 10
 
     for cluster_id in range(k):
@@ -363,10 +363,10 @@ def plot_stability_boxplot(stability_dict: dict[int, list[float]]) -> None:
     data = [stability_dict[k] for k in k_vals]
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    bp = ax.boxplot(data, labels=[str(k) for k in k_vals],
+    bp = ax.boxplot(data, tick_labels=[str(k) for k in k_vals],
                     patch_artist=True, notch=False)
 
-    cmap = plt.cm.get_cmap("tab10", len(k_vals))
+    cmap = matplotlib.colormaps["tab10"].resampled(len(k_vals))
     for patch, color_idx in zip(bp["boxes"], range(len(k_vals))):
         patch.set_facecolor(cmap(color_idx))
         patch.set_alpha(0.6)
@@ -466,8 +466,8 @@ HINTS = {
         "最適 k が一致しないことがあります。その理由を考察してください。",
         # L2: 使うべきAPIや手順
         "エルボー法: KMeans の inertia_（クラスタ内二乗距離和）が急落する点が最適 k の目安。\n"
-        "シルエット: silhouette_score（凝集性÷分離性）が最大になる k が最適。\n"
-        "2つが異なる場合、データの形状（非球形・サイズ不均等）が原因のことが多いです。",
+        "シルエット: silhouette_score が最大になる k が候補（決め手ではありません）。\n"
+        "2つが異なる場合、データの形状（非球形・サイズ不均等）などが原因のことがあります。",
         # L3: コードの断片
         "# 第07回の inertias と今回の sil_scores を並べて比較\n"
         "k_range = range(2, 9)\n"
@@ -484,7 +484,7 @@ HINTS = {
         "安定性が低い k を採用すると、実行ごとに異なるクラスタが現れる可能性があります。",
         # L2: 使うべきAPIや手順
         "bootstrap_stability(X, k) は N_BOOTSTRAP 回の Jaccard 係数リストを返します。\n"
-        "np.median(jaccards) が 0.75 未満の k は「不安定」と判断します。\n"
+        "np.median(jaccards) が 0.75 未満の k は、目安として「不安定」と見ます（0.75 は絶対的な基準ではありません）。\n"
         "不安定な k では、データの微小な変化でクラスタの構成が大きく変わるリスクがあります。",
         # L3: コードの断片
         "for k in range(2, 9):\n"
@@ -506,7 +506,7 @@ HINTS = {
         "fig, axes = plt.subplots(1, 2, figsize=(12, 5))\n"
         "for ax, frac in zip(axes, [0.5, 0.9]):\n"
         "    data = {k: bootstrap_stability(X_scaled, k, frac=frac) for k in range(2, 9)}\n"
-        "    ax.boxplot(list(data.values()), labels=[str(k) for k in data])\n"
+        "    ax.boxplot(list(data.values()), tick_labels=[str(k) for k in data])\n"
         "    ax.axhline(0.75, color='tomato', linestyle='--')\n"
         "    ax.set_title(f'frac={frac}')\n"
         "    ax.set_xlabel('k')\n"
