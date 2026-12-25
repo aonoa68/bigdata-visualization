@@ -191,8 +191,8 @@ def compute_vip(pls: PLSRegression, X_scaled: np.ndarray, y: np.ndarray) -> np.n
         R2_total : 全成分のR2の合計
 
     解釈:
-        VIP > 1  → その特徴量はモデルに「重要」と見なす（経験則）
-        VIP < 0.8 → ほぼ寄与なし
+        VIP > 1  → その特徴量はモデルに「重要」と見なす（経験則。検定ではない）
+        VIP < 0.8 → 寄与が小さいと見なされることが多い（目安）
 
     Parameters
     ----------
@@ -292,12 +292,12 @@ def plot_vip(
             f"{val:.2f}", va="center", fontsize=9
         )
 
-    important_patch = mpatches.Patch(color="#E87722", label=f"重要 (VIP ≥ {threshold})")
-    minor_patch = mpatches.Patch(color="#5B9BD5", label=f"非重要 (VIP < {threshold})")
+    important_patch = mpatches.Patch(color="#E87722", label=f"VIP が閾値以上 (VIP ≥ {threshold})")
+    minor_patch = mpatches.Patch(color="#5B9BD5", label=f"それ以外 (VIP < {threshold})")
     ax.legend(handles=[important_patch, minor_patch, ax.lines[0]], loc="lower right", fontsize=8)
 
     ax.set_xlabel("VIPスコア", fontsize=11)
-    ax.set_title("VIPスコア（感情スコアへの寄与度）", fontsize=13)
+    ax.set_title("VIPスコア（目的変数への寄与度）", fontsize=13)
     ax.set_xlim(0, max(vip_sorted) * 1.2)
     return ax
 
@@ -379,7 +379,7 @@ def main() -> None:
     vip = compute_vip(pls, X_scaled, y)
     print("\n--- VIPスコア ---")
     for label, score in zip(FEATURE_LABELS, vip):
-        mark = " ← 重要 (VIP > 1)" if score >= 1.0 else ""
+        mark = " ← VIP ≥ 1" if score >= 1.0 else ""
         print(f"  {label:10s}: {score:.3f}{mark}")
 
     # --- 予測性能の確認
