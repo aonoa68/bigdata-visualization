@@ -443,6 +443,8 @@ def main() -> None:
 
     best_k = int(np.argmax(val_scores)) + 1
     print(f"最良コンポーネント数: k={best_k} (検証精度={val_scores[best_k - 1]:.3f})")
+    if max(val_scores) - min(val_scores) < 1e-9:
+        print("  注意: 検証精度が全成分数で同じため、k は先頭（k=1）が選ばれています")
 
     # --- 最良のモデルで全データ学習 → 評価
     clf = PLSDAClassifier(n_components=best_k)
@@ -452,7 +454,7 @@ def main() -> None:
 
     acc = accuracy_score(y, y_pred)
     auc = roc_auc_score(y, y_score)
-    print(f"\n最終モデル評価（全データ）: 正解率={acc:.3f}, AUC={auc:.3f}")
+    print(f"\n最終モデル評価（学習に使った全データ。交差検証ではない）: 正解率={acc:.3f}, AUC={auc:.3f}")
     print(f"混同行列:\n{confusion_matrix(y, y_pred)}")
 
     # --- 可視化（3つのプロット）
