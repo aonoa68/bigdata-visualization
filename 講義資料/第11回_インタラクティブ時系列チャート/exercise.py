@@ -131,7 +131,7 @@ def detect_anomalies(series_mean: pd.Series, series_std: pd.Series, sigma: float
     series_mean : pd.Series
         週次平均値の系列
     series_std : pd.Series
-        週次標準偏差の系列（全体の標準偏差で代用）
+        週次標準偏差の系列（この関数では使わない。判定は series_mean 自身の平均と標準偏差で行う）
     sigma : float
         異常値判定のしきい値（デフォルト 2σ）
 
@@ -277,7 +277,8 @@ def build_time_series_figure(df: pd.DataFrame) -> go.Figure:
             method="update",
             args=[
                 {"visible": make_visibility("happiness_score", pt_label)},
-                {"title": f"週次感情スコア推移 | {pt_label} | 幸福感スコア"},
+                {"title": f"週次感情スコア推移 | {pt_label} | 幸福感スコア",
+                 "yaxis.title.text": METRIC_LABELS["happiness_score"]},
             ],
         ))
 
@@ -289,8 +290,10 @@ def build_time_series_figure(df: pd.DataFrame) -> go.Figure:
             method="update",
             args=[
                 {"visible": make_visibility(metric, "全地点")},
-                {"title": f"週次感情スコア推移 | 全地点 | {METRIC_LABELS[metric]}"},
-                {"yaxis.title.text": METRIC_LABELS[metric]},
+                # update の引数は [トレース, レイアウト, トレース番号] の順。
+                # y軸タイトルは第3引数ではなく、レイアウトの辞書に入れる。
+                {"title": f"週次感情スコア推移 | 全地点 | {METRIC_LABELS[metric]}",
+                 "yaxis.title.text": METRIC_LABELS[metric]},
             ],
         ))
 
@@ -413,8 +416,8 @@ HINTS = {
         "「全地点」「公園」「オフィス街」をそれぞれ選択して、mean の折れ線の高さを目視で比べます。",
         # L2: 使うべきAPIや手順
         "1. ドロップダウンメニューで '公園' を選択 → グラフを確認\n"
-        "2. 次に 'オフィス街' を選択 → 同じ y 軸範囲でグラフを比較\n"
-        "3. 平均値（線の高さ）と変動幅（±2σ帯の幅）に着目して差異を読み取る",
+        "2. 次に 'オフィス街' を選択 → グラフを比較（y 軸の範囲は選択ごとに自動で変わるので、目盛りを確認する）\n"
+        "3. 平均値（線の高さ）と週平均の変動幅（±2σ帯の幅）に着目して差異を読み取る",
         # L3: コードの断片
         "# 数値で確認したい場合は以下を実行\n"
         "import pandas as pd\n"
@@ -429,6 +432,7 @@ HINTS = {
         "場所種別ドロップダウンを順番に切り替えて赤いマーカーの数を数えましょう。",
         # L2: 使うべきAPIや手順
         "detect_anomalies() は平均±2σ外れをフラグとして返します。\n"
+        "外れる週は各系列で0〜1週程度なので、「最も多い」と言い切れるかも考えましょう。\n"
         "anomaly_mask が True になった点が赤丸になります。\n"
         "各場所種別について agg[anomaly_mask].shape[0] で個数を確認できます。",
         # L3: コードの断片
@@ -463,9 +467,9 @@ HINTS = {
         "update_layout() の updatemenus 内の各ボタンは args に visibility リストを渡しています。\n"
         "両軸を連動させるには、(metric, place_type) の全組み合わせに対して\n"
         "make_visibility(metric, pt) を呼ぶ2重ループでボタンを生成し、\n"
-        "customdata や relayoutData を使う方法もあります（Dash への移行が簡単です）。",
+        "HTML だけで行う場合、片方の選択状態を覚えておく仕組みがないため、Dash などコールバックのある仕組みを使う方法もあります。",
         # L3: コードの断片
-        "# 場所種別ボタンを metric にも対応させる例（現在のアクティブ metric を外部変数で管理）\n"
+        "# 全組み合わせのボタンを作る例は上の手順のとおり。選択状態を保持するには\n"
         "# Dash + dcc.Dropdown を使えばコールバックで両変数を自然に扱える\n"
         "# from dash import Input, Output\n"
         "# @app.callback(Output('graph','figure'),\n"
