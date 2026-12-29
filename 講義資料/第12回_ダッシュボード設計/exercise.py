@@ -114,7 +114,7 @@ def make_kpi_cards(df: pd.DataFrame) -> html.Div:
         KPIカードを含む Dash レイアウト要素
     """
     avg_happiness = df["happiness_score"].mean()
-    # ストレス高地点: 地点ごとのストレス平均が全体平均+1以上の地点数
+    # ストレス高地点: 地点ごとのストレス平均が、表示中データの地点平均+1を超える地点数
     loc_stress = df.groupby("location_id")["stress_score"].mean()
     global_stress_mean = loc_stress.mean()
     high_stress_count = int((loc_stress > global_stress_mean + 1.0).sum())
@@ -147,11 +147,11 @@ def make_kpi_cards(df: pd.DataFrame) -> html.Div:
         html.Div([
             html.P("ストレス高地点数", style=label_style),
             html.P(f"{high_stress_count}", style={**value_style, "color": "#F44336"}),
-            html.P(f"/ {n_points} 地点中（全体平均+1以上）", style=sub_style),
+            html.P(f"/ {n_points} 地点中（選択中の地点の平均+1を超える）", style=sub_style),
         ], style=card_style),
         # カード3: 集計期間
         html.Div([
-            html.P("集計期間", style=label_style),
+            html.P("対象地点数", style=label_style),
             html.P(f"{n_points}", style={**value_style, "color": "#4CAF50"}),
             html.P(f"地点 | {date_range}", style=sub_style),
         ], style=card_style),
@@ -433,7 +433,7 @@ Q3. 現在の箱ひげ図は happiness_score のみを表示している。
     フィルターにもう一つ dcc.Dropdown を追加しなさい。
     （ヒント: コールバックの Input を増やし、make_boxplot の y 引数を動的にする）
 
-Q4. KPIカードの「ストレス高地点数」は「全体平均+1.0以上」を基準にしている。
+Q4. KPIカードの「ストレス高地点数」は「選択中の地点の平均+1.0を超える」を基準にしている。
     この閾値をスライダー（dcc.Slider）でユーザーが調整できるようにしなさい。
     適切な min / max / step の値を設定すること。
 
@@ -475,7 +475,8 @@ HINTS = {
         "make_correlation_heatmap() が go.Heatmap を生成しています。\n"
         "colorscale='RdBu' で赤が正・青が負の相関を表します。\n"
         "zmid=0 なので 0 が白色の基準になります。\n"
-        "コードで確認: df[cols].corr()['happiness_score'].sort_values(ascending=False)",
+        "コードで確認: df[cols].corr()['happiness_score'].sort_values(ascending=False)\n"
+        "注意: 感情極性は幸福感とストレスから作られた指標なので、相関が強いのは作り方によります。",
         # L3: コードの断片
         "df = load_data()\n"
         "cols = ['temperature','noise_level','green_ratio','crowd_density',\n"
