@@ -173,8 +173,8 @@ def plot_before_after_chart_junk(df: pd.DataFrame, save_path: str = "fig_quality
     # --- After: チャートジャンクを除去した例 ---
     ax_a = axes[1]
     # colorblind 対応パレットから1色を使い、ハイライトのみ差別化
-    base_color = "#4878d0"
-    highlight_color = "#ee854a"
+    base_color = "#0173B2"   # seaborn colorblind の1色目
+    highlight_color = "#DE8F05"   # seaborn colorblind の2色目
     bar_colors = [highlight_color if c == "公園" else base_color for c in categories]
 
     bars_a = ax_a.bar(categories, values, color=bar_colors, edgecolor="none", width=0.65)
@@ -431,8 +431,8 @@ fig_annotation.png を参考に、scatter plot の最大値点に矢印注釈を
 
 【演習5】LMS非同期ピアレビュー（授業後7日以内に提出）
 ─────────────────────────────────
-LMSで割り当てられた担当者のグラフ（PNG）をダウンロードして、
-以下の形式で評価文章を書き、LMSのコメント欄に貼り付けて提出してください。
+LMSで割り当てられた担当者2名のグラフ（PNG）をダウンロードして、
+1名につき1枚、以下の形式で評価文章を書き、LMSのコメント欄に貼り付けて提出してください。
 
 口頭説明は不要です。読んで伝わる文章で書けばOKです。
 
@@ -535,7 +535,7 @@ HINTS = {
         "  ax.tick_params(labelsize=10)                 # 目盛り\n"
         "  ax.legend(fontsize=10)                       # 凡例\n"
         "  ax.text(..., fontsize=9)                     # データラベル（最小）\n"
-        "一般的な推奨順: タイトル > 軸ラベル ≒ 凡例 > 目盛り > データラベル",
+        "この教材での目安（唯一の正解とは限りません）: タイトル > 軸ラベル ≒ 凡例 > 目盛り > データラベル",
         # L3: コード断片
         "# 推奨フォントサイズの例（大→小）\n"
         "# B（タイトル）  fontsize=14\n"
@@ -552,7 +552,7 @@ HINTS = {
         # L2: 使うべきAPIや手順
         "ax.annotate() の主要引数:\n"
         "  xy=(x_data, y_data)        # 矢印が指すデータ座標\n"
-        "  xytext=(dx, dy)            # テキスト位置（offset points の場合はピクセルオフセット）\n"
+        "  xytext=(dx, dy)            # テキスト位置（offset points の場合はポイント単位のオフセット）\n"
         "  textcoords='offset points' # xytext をオフセット（ポイント単位）として解釈\n"
         "  arrowprops=dict(arrowstyle='->')\n"
         "散布図で使うなら xy=(max_row['green_ratio'], max_row['happiness_score']) のように\n"
