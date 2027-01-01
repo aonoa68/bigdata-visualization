@@ -207,7 +207,7 @@ def build_story_report(df: pd.DataFrame, save_path: str = "report.png") -> None:
     )
     fig.text(
         0.5, 0.92,
-        "データ期間: 2024年4月〜9月  |  対象地点: 50地点  |  週次集計",
+        "データ期間: 2024年4月〜9月  |  対象地点: 50地点  |  週次集計  |  乱数で生成した合成データ",
         ha="center", va="top", fontsize=11, color="#555",
     )
 
@@ -275,7 +275,7 @@ def build_story_report(df: pd.DataFrame, save_path: str = "report.png") -> None:
     ax2.plot(x_line, slope * x_line + intercept,
              color="#333", linewidth=2, linestyle="--", zorder=4, label=f"回帰直線 (r={r_value:.2f})")
 
-    ax2.set_title("② 発見: 緑化率が高いほど幸福感が向上する", fontsize=13, fontweight="bold", pad=8)
+    ax2.set_title("② 発見: 緑化率が高い地点ほど幸福感が高い", fontsize=13, fontweight="bold", pad=8)
     ax2.set_xlabel("緑化率（地点平均）", fontsize=11)
     ax2.set_ylabel("幸福感スコア（地点平均）", fontsize=11)
     ax2.legend(fontsize=9, ncol=2, loc="lower right", framealpha=0.9)
@@ -288,7 +288,7 @@ def build_story_report(df: pd.DataFrame, save_path: str = "report.png") -> None:
     p_label = "p < 0.001" if p_value < 0.001 else f"p = {p_value:.3f}"
     ax2.text(
         0.04, 0.96,
-        f"r = {r_value:.2f},  {p_label}\n緑化率1単位増で\n幸福感 +{slope:.1f}点",
+        f"r = {r_value:.2f},  {p_label}\n緑化率が1高い地点は\n幸福感が平均 +{slope:.1f}点（相関）",
         transform=ax2.transAxes, fontsize=10, va="top",
         bbox=dict(boxstyle="round,pad=0.4", facecolor="#e3f2fd", edgecolor="#1565c0", alpha=0.9),
     )
@@ -309,7 +309,7 @@ def build_story_report(df: pd.DataFrame, save_path: str = "report.png") -> None:
              "夏季", ha="center", va="top", fontsize=9, color="#e65100",
              bbox=dict(boxstyle="round", facecolor="#fff8e1", alpha=0.7))
 
-    ax3.set_title("③ 深掘り: 公園の幸福感は夏季に特に高い", fontsize=13, fontweight="bold", pad=8)
+    ax3.set_title("③ 深掘り: 公園は全期間で最も高く、季節差は小さい", fontsize=13, fontweight="bold", pad=8)
     ax3.set_xlabel("週", fontsize=11)
     ax3.set_ylabel("平均幸福感スコア（0〜10）", fontsize=11)
     ax3.tick_params(axis="x", rotation=25, labelsize=9)
@@ -449,7 +449,7 @@ ax.annotate() の xy（矢印先端）と xytext（テキスト位置）を適�
     max_row = park_df.loc[park_df["happiness_score"].idxmax()]
 
     ax.annotate(
-        "公園の夏季\nピーク",
+        "公園の\n最高値",
         xy=(max_row["week"], max_row["happiness_score"]),
         xytext=(________________),   # (Timestamp, スコア値) を入れる
         textcoords="data",
@@ -589,7 +589,7 @@ HINTS = {
         "max_row = park_df.loc[park_df['happiness_score'].idxmax()]\n"
         "\n"
         "ax.annotate(\n"
-        "    '公園の夏季\\nピーク',\n"
+        "    '公園の\\n最高値',\n"
         "    xy=(max_row['week'], max_row['happiness_score']),\n"
         "    xytext=(pd.Timestamp('2024-06-10'), max_row['happiness_score'] + 0.8),\n"
         "    textcoords='data',\n"
